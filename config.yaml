@@ -1,0 +1,69 @@
+# Aipetstore Configuration File
+
+# Dataset Configuration
+dataset:
+  name: "oxford_iiit_pet"
+  num_classes: 37
+  train_split: 0.8
+  test_split: 0.2
+  data_dir: "./data"
+  augmentation:
+    enabled: true
+    random_crop: true
+    horizontal_flip: true
+    brightness_range: [0.8, 1.2]
+    gaussian_blur: true
+
+# Model Configuration
+model:
+  name: "Qwen/Qwen2-VL-2B-Instruct"  # Lightweight version
+  model_dir: "./models/pretrained"
+  checkpoint_dir: "./models/checkpoints"
+  image_size: 448  # Options: 224, 448
+  device: "cuda"  # Options: cuda, cpu
+  prompt_template: "Please identify the breed of pet in the following image:"
+
+# Training Configuration
+training:
+  batch_size: 8
+  num_epochs: 20
+  learning_rate: 1.0e-5
+  weight_decay: 0.01
+  optimizer: "AdamW"
+  loss_function: "CrossEntropyLoss"
+  early_stopping:
+    enabled: true
+    patience: 3
+    min_delta: 0.001
+  mixed_precision: true  # For faster training
+  gradient_accumulation_steps: 4
+
+# Optimization Configuration
+optimization:
+  quantization:
+    enabled: true
+    method: "int8"  # Options: int8, int4
+  pruning:
+    enabled: true
+    sparsity: 0.3
+  target_accuracy: 0.85
+
+# Inference Configuration
+inference:
+  confidence_threshold: 0.7
+  max_inference_time: 1.0  # seconds per frame
+  output_format: "dict"  # Options: dict, json
+  
+# Deployment Configuration
+deployment:
+  platform: "raspberry_pi_4b"  # Target platform
+  export_format: "mnn"  # Options: mnn, onnx, torchscript
+  model_output_dir: "./models/deployed"
+
+# Logging
+logging:
+  level: "INFO"
+  log_dir: "./logs"
+  tensorboard: true
+  save_frequency: 1  # Save every N epochs
+
