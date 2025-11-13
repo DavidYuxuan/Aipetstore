@@ -68,7 +68,11 @@ class Trainer:
         
         # Mixed precision training
         self.use_amp = config['training']['mixed_precision']
-        self.scaler = GradScaler() if self.use_amp else None
+        if self.use_amp and torch.cuda.is_available():
+            self.scaler = GradScaler('cuda')
+        else:
+            self.scaler = None
+            self.use_amp = False  # Disable AMP if no CUDA
         
         # Early stopping
         self.early_stopping = EarlyStopping(

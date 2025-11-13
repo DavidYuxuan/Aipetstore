@@ -212,16 +212,18 @@ class DataPreprocessor:
             train_dataset,
             batch_size=batch_size,
             shuffle=True,
-            num_workers=4,
-            pin_memory=True
+            num_workers=0,  # Set to 0 for Windows compatibility
+            pin_memory=True if torch.cuda.is_available() else False,
+            collate_fn=PetDataset.collate_fn  # Use custom collate function
         )
         
         test_loader = DataLoader(
             test_dataset,
             batch_size=batch_size,
             shuffle=False,
-            num_workers=4,
-            pin_memory=True
+            num_workers=0,  # Set to 0 for Windows compatibility
+            pin_memory=True if torch.cuda.is_available() else False,
+            collate_fn=PetDataset.collate_fn  # Use custom collate function
         )
         
         logger.info(f"Created dataloaders with batch size: {batch_size}")
@@ -301,12 +303,15 @@ class PetDataset(Dataset):
         # Create text prompt
         text_prompt = f"{self.prompt_template}"
         
+        # Convert Path to string to avoid collate issues
+        image_path_str = str(image_path) if not isinstance(image_path, str) else image_path
+        
         return {
             'image': image_tensor,
             'label': torch.tensor(label, dtype=torch.long),
             'breed_name': breed_name,
             'text_prompt': text_prompt,
-            'image_path': image_path
+            'image_path': image_path_str
         }
     
     @staticmethod
