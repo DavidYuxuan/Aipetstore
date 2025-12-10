@@ -34,10 +34,7 @@ def main():
     breeds = get_pet_breeds()
     print(f"\nSupported breeds ({len(breeds)}):")
     print("Cat breeds:")
-    for breed in breeds[:12]:
-        print(f"  - {breed.replace('_', ' ').title()}")
-    print("Dog breeds:")
-    for breed in breeds[12:]:
+    for breed in breeds:
         print(f"  - {breed.replace('_', ' ').title()}")
     
     # Create model (for demonstration, won't load full Qwen weights)
